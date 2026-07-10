@@ -1,0 +1,25 @@
+stages:
+  generate_data:
+    cmd: python src/generate_data.py
+    deps:
+      - src/generate_data.py
+    params:
+      - generate_data.seed
+      - generate_data.n_samples
+    outs:
+      - data/raw/churn.csv
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/raw/churn.csv
+    params:
+      - train.test_size
+      - train.seed
+      - train.hyperparams
+    outs:
+      - models/model.joblib
+    metrics:
+      - models/metrics.json:
+          cache: false

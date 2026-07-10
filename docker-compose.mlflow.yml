@@ -1,0 +1,18 @@
+# Convenience: `docker compose -f docker-compose.mlflow.yml up`
+# spins up a local MLflow tracking server backed by sqlite + local artifact dir,
+# equivalent to the `mlflow server` command in the README but containerized.
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.16.0
+    command: >
+      mlflow server
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+      --host 0.0.0.0 --port 5000
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_data:/mlflow
+
+volumes:
+  mlflow_data:
