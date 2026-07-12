@@ -1,0 +1,48 @@
+schema: '2.0'
+stages:
+  generate_data:
+    cmd: python src/generate_data.py
+    deps:
+    - path: src/generate_data.py
+      hash: md5
+      md5: 810f33cd2d6ca3f5e63bc5b4636eb875
+      size: 2200
+    params:
+      params.yaml:
+        generate_data.n_samples: 5000
+        generate_data.seed: 42
+    outs:
+    - path: data/raw/churn.csv
+      hash: md5
+      md5: d00c80576a158df695c2c9cc25951f0f
+      size: 199225
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/raw/churn.csv
+      hash: md5
+      md5: d00c80576a158df695c2c9cc25951f0f
+      size: 199225
+    - path: src/train.py
+      hash: md5
+      md5: 4d5666089a72602ed95a2df028911565
+      size: 3557
+    params:
+      params.yaml:
+        train.hyperparams:
+          n_estimators: 300
+          max_depth: 4
+          learning_rate: 0.05
+          subsample: 0.9
+          colsample_bytree: 0.9
+        train.seed: 42
+        train.test_size: 0.2
+    outs:
+    - path: models/metrics.json
+      hash: md5
+      md5: f2b2a93fdc82ef3173f272777118e929
+      size: 158
+    - path: models/model.joblib
+      hash: md5
+      md5: a2fad4c253d1f7b51b068f0df4890eac
+      size: 480244
